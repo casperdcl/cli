@@ -62,7 +62,15 @@ parts:
         "gh_${version}_linux_${arch}/bin/gh"
       "$CRAFT_PART_INSTALL/bin/gh" completion -s bash > "$CRAFT_PART_INSTALL/bin/completion.sh"
 
+  snap-env:
+    plugin: dump
+    source: snap/local
+    organize:
+      snap-env: bin/snap-env
+
 apps:
   gh:
+    command-chain:
+      - bin/snap-env
     command: bin/gh
     completer: bin/completion.sh
