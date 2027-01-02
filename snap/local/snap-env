@@ -1,0 +1,12 @@
+#!/bin/sh
+if [ -z "${GH_PATH:-}" ] && [ -n "${SNAP:-}" ]; then
+  snap_dir="${SNAP%/}"
+  snap_dir="${snap_dir%/*}"
+  snap_bin="${snap_dir%/*}/bin/${SNAP_INSTANCE_NAME:-gh}"
+  if [ -x "$snap_bin" ]; then
+    export GH_PATH="$snap_bin"
+  else
+    export GH_PATH="${snap_dir}/current/bin/gh"
+  fi
+fi
+exec "$@"
